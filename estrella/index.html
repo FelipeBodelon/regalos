@@ -1,27 +1,163 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Hay un regalo aquí</title>
+<meta name="theme-color" content="#123a30">
+<title>Un regalo a las brasas</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 24px; box-sizing: border-box; text-align: center; font: 18px/1.5 system-ui, sans-serif; color: #f6efe0; background: #143528; }
-  svg { width: 112px; color: #f0c65a; }
-  h1 { margin: 0; font: 400 clamp(32px, 9vw, 48px)/1.1 Georgia, serif; }
-  p { margin: 0; max-width: 24em; color: #c9d8cd; }
+  :root { --pine: #123a30; --deep: #0a1f1a; --paper: #efcfae; --ink: #2b1511; --red: #b3121f; --fire: #ffb15c; --snow: #f7f1e6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--pine); color: var(--snow); font: 20px/1.5 "Atkinson Hyperlegible", Verdana, sans-serif; }
+  [hidden] { display: none !important; }
+  h1, h2, .total strong, .tickets b { font-family: "Alfa Slab One", Rockwell, Georgia, serif; font-weight: 400; line-height: 1.12; text-wrap: balance; }
+  p { margin: 0; }
+  :focus-visible { outline: 4px solid var(--fire); outline-offset: 4px; }
+  h1:focus { outline: none; }
+
+  .btn { display: block; width: 100%; max-width: 360px; min-height: 64px; padding: 16px 20px; border: 0; border-radius: 10px; background: var(--red); color: #fff; font: inherit; font-weight: 700; font-size: 22px; line-height: 1.4; text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation; }
+  .btn:active { transform: translateY(2px); }
+
+  #fire { min-height: 100svh; max-width: 480px; margin: auto; padding: 0 20px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px; text-align: center; }
+  #fire h1 { font-size: 34px; margin: 0 0 8px; }
+  #say { min-height: 3em; }
+  #grill { width: calc(100% + 40px); max-height: 54svh; flex: 0 1 auto; }
+
+  .bulb ellipse { opacity: .22; transition: opacity .5s; }
+  .hot, .heat { opacity: 0; transition: opacity .9s; }
+  .flame { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.2, .8, .3, 1); }
+  .f1 .g1 .hot, .f2 :is(.g1, .g2) .hot, .f3 .hot { opacity: 1; }
+  .f1 .g1 ellipse, .f2 :is(.g1, .g2) ellipse, .f3 .bulb ellipse { opacity: 1; }
+  .f1 .heat { opacity: .3; } .f2 .heat { opacity: .6; } .f3 .heat { opacity: 1; }
+  .f1 .flame.g1, .f2 .flame:is(.g1, .g2) { transform: scaleY(.55); }
+  .f3 .flame { transform: scaleY(1); }
+  .flame path { transform-box: fill-box; transform-origin: 50% 100%; animation: lick .7s ease-in-out infinite alternate; }
+  .flame path + path { animation-duration: .5s; }
+  .flame.g2 path { animation-delay: -.3s; }
+  @keyframes lick { to { transform: scaleY(.86) skewX(4deg); } }
+
+  #smoke { position: fixed; inset: -20%; z-index: 5; pointer-events: none; opacity: 0; background: radial-gradient(circle at 30% 60%, #e9e4da 0 22%, transparent 55%), radial-gradient(circle at 72% 45%, #d8d2c6 0 24%, transparent 58%), radial-gradient(circle at 50% 85%, #f3efe7 0 30%, transparent 65%), #cfc9bdee; }
+  #smoke.in { opacity: 1; transition: opacity .9s ease-in; }
+  #smoke.out { opacity: 0; transform: translateY(-12%); transition: opacity 1.3s ease-out, transform 1.3s ease-out; }
+
+  #gift { max-width: 600px; margin: auto; padding: 28px 20px calc(40px + env(safe-area-inset-bottom)); display: grid; gap: 44px; }
+  #gift h2 { font-size: 28px; margin: 0 0 14px; color: var(--fire); }
+  #gift section p + p { margin-top: 12px; }
+  .paper { position: relative; background: var(--paper); color: var(--ink); padding: 76px 22px 28px; text-align: center; border-radius: 3px; display: grid; gap: 14px; }
+  /* pita de carnicería roja y blanca */
+  .paper::before { content: ""; position: absolute; left: 0; right: 0; top: 40px; height: 8px; background: repeating-linear-gradient(115deg, var(--red) 0 9px, #fff 9px 18px); }
+  .paper::after { content: ""; position: absolute; left: 50%; top: 14px; width: 84px; height: 58px; transform: translateX(-50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 58' fill='none' stroke='%23b3121f' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M42 30C20-2 0 12 8 24s24 8 34 6c10 2 26 6 34-6S64-2 42 30zM42 30 28 54M42 30l14 24'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .paper h1 { font-size: clamp(34px, 10vw, 48px); margin: 0; }
+  .to { font-weight: 700; }
+  .total strong { display: block; font-size: clamp(48px, 15vw, 76px); color: var(--red); }
+  .tickets { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 10px; }
+  .tickets li { display: flex; justify-content: space-between; align-items: center; background: #fff8ec; padding: 12px 18px; border-left: 3px dashed var(--red); }
+  .tickets b { font-size: 26px; }
+  .sign { font-weight: 700; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 24px; }
+  .steps li { counter-increment: s; position: relative; padding-left: 56px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--fire); color: var(--ink); font-weight: 700; font-size: 22px; }
+  .steps .btn { margin-top: 14px; }
+  .rules { margin: 0 0 14px; padding-left: 24px; display: grid; gap: 10px; }
+  .rules ::marker { color: var(--fire); }
+  footer { border-top: 2px solid #2f5b4f; padding-top: 24px; display: grid; gap: 14px; }
+  .again { justify-self: start; min-height: 48px; padding: 0; border: 0; background: none; color: var(--fire); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 61 38 95 38 68 58 78 91 50 71 22 91 32 58 5 38 39 38z" fill="currentColor"/></svg>
-<h1 id="title">Hay un regalo aquí</h1>
-<p id="text">Escanea el QR de tu tarjeta para abrirlo.</p>
+<main id="fire">
+  <svg id="grill" viewBox="0 0 390 400" role="img" aria-label="Una parrilla con carbón bajo una guirnalda de luces de Navidad">
+<defs><radialGradient id="hot"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#ff7a2f"/><stop offset="1" stop-color="#a62a12"/></radialGradient>
+<radialGradient id="heat"><stop offset="0" stop-color="#ff7a2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient></defs>
+<path d="M0 26 Q65 94 130 26 Q195 94 260 26 Q325 94 390 26" fill="none" stroke="#0a1f1a" stroke-width="3"/><g class="bulb g1" transform="translate(18 42)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#ff5a3c"/></g><g class="bulb g2" transform="translate(50 58)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#ffd05a"/></g><g class="bulb g3" transform="translate(82 58)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#7fd6a4"/></g><g class="bulb g1" transform="translate(115 40)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#ff5a3c"/></g><g class="bulb g2" transform="translate(147 41)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#ffd05a"/></g><g class="bulb g3" transform="translate(179 58)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#7fd6a4"/></g><g class="bulb g1" transform="translate(211 58)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#ff5a3c"/></g><g class="bulb g2" transform="translate(243 41)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#ffd05a"/></g><g class="bulb g3" transform="translate(276 40)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#7fd6a4"/></g><g class="bulb g1" transform="translate(308 58)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#ff5a3c"/></g><g class="bulb g2" transform="translate(340 58)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#ffd05a"/></g><g class="bulb g3" transform="translate(372 42)"><rect x="-3" y="-2" width="6" height="6" fill="#0a1f1a"/><ellipse cy="11" rx="6" ry="8.5" fill="#7fd6a4"/></g>
+<ellipse class="heat" cx="195" cy="255" rx="190" ry="130" fill="url(#heat)"/>
+<ellipse cx="195" cy="386" rx="150" ry="9" fill="#0a1f1a"/>
+<path d="M100 318 84 386M290 318 306 386M94 352H296" stroke="#4a4644" stroke-width="9" stroke-linecap="round"/>
+<g class="flame g1"><path d="M95 268 C89 244 115 238 113 200 C137 216 133 236 141 226 C159 248 161 266 155 268z" fill="#ff7a2f"/><path d="M109 268 C105 260 123 254 125 232 C141 250 147 266 141 268z" fill="#ffd05a"/></g><g class="flame g2"><path d="M165 268 C159 244 185 238 183 200 C207 216 203 236 211 226 C229 248 231 266 225 268z" fill="#ff7a2f"/><path d="M179 268 C175 260 193 254 195 232 C211 250 217 266 211 268z" fill="#ffd05a"/></g><g class="flame g3"><path d="M235 268 C229 244 255 238 253 200 C277 216 273 236 281 226 C299 248 301 266 295 268z" fill="#ff7a2f"/><path d="M249 268 C245 260 263 254 265 232 C281 250 287 266 281 268z" fill="#ffd05a"/></g><g class="coal g1"><polygon points="106,268 101,275 89,278 77,273 78,264 89,258 101,261" fill="#2b2523"/><polygon class="hot" points="106,268 101,275 89,278 77,273 78,264 89,258 101,261" fill="url(#hot)"/></g><g class="coal g1"><polygon points="135,268 131,277 117,277 108,273 107,263 117,259 131,259" fill="#2b2523"/><polygon class="hot" points="135,268 131,277 117,277 108,273 107,263 117,259 131,259" fill="url(#hot)"/></g><g class="coal g1"><polygon points="165,268 159,275 146,279 136,272 135,263 146,257 159,260" fill="#2b2523"/><polygon class="hot" points="165,268 159,275 146,279 136,272 135,263 146,257 159,260" fill="url(#hot)"/></g><g class="coal g2"><polygon points="194,268 188,276 175,277 167,273 166,263 176,258 190,261" fill="#2b2523"/><polygon class="hot" points="194,268 188,276 175,277 167,273 166,263 176,258 190,261" fill="url(#hot)"/></g><g class="coal g2"><polygon points="223,268 218,276 205,279 195,273 193,264 205,259 218,260" fill="#2b2523"/><polygon class="hot" points="223,268 218,276 205,279 195,273 193,264 205,259 218,260" fill="url(#hot)"/></g><g class="coal g3"><polygon points="251,268 246,276 234,279 222,273 223,263 234,258 248,259" fill="#2b2523"/><polygon class="hot" points="251,268 246,276 234,279 222,273 223,263 234,258 248,259" fill="url(#hot)"/></g><g class="coal g3"><polygon points="281,268 276,277 263,277 253,272 253,263 263,259 274,261" fill="#2b2523"/><polygon class="hot" points="281,268 276,277 263,277 253,272 253,263 263,259 274,261" fill="url(#hot)"/></g><g class="coal g3"><polygon points="311,268 304,275 291,278 283,272 283,264 292,259 303,260" fill="#2b2523"/><polygon class="hot" points="311,268 304,275 291,278 283,272 283,264 292,259 303,260" fill="url(#hot)"/></g><g class="coal g1"><polygon points="121,254 115,262 103,264 92,259 94,250 104,244 116,245" fill="#2b2523"/><polygon class="hot" points="121,254 115,262 103,264 92,259 94,250 104,244 116,245" fill="url(#hot)"/></g><g class="coal g1"><polygon points="152,254 144,262 133,263 123,259 124,250 132,244 147,246" fill="#2b2523"/><polygon class="hot" points="152,254 144,262 133,263 123,259 124,250 132,244 147,246" fill="url(#hot)"/></g><g class="coal g2"><polygon points="182,254 175,263 162,263 153,259 150,249 162,243 175,245" fill="#2b2523"/><polygon class="hot" points="182,254 175,263 162,263 153,259 150,249 162,243 175,245" fill="url(#hot)"/></g><g class="coal g2"><polygon points="210,254 204,263 191,265 179,258 179,249 191,245 204,247" fill="#2b2523"/><polygon class="hot" points="210,254 204,263 191,265 179,258 179,249 191,245 204,247" fill="url(#hot)"/></g><g class="coal g2"><polygon points="240,254 231,261 220,264 209,259 210,250 219,245 233,247" fill="#2b2523"/><polygon class="hot" points="240,254 231,261 220,264 209,259 210,250 219,245 233,247" fill="url(#hot)"/></g><g class="coal g3"><polygon points="268,254 262,262 248,263 238,258 237,249 249,244 260,247" fill="#2b2523"/><polygon class="hot" points="268,254 262,262 248,263 238,258 237,249 249,244 260,247" fill="url(#hot)"/></g><g class="coal g3"><polygon points="296,254 291,262 278,264 267,259 269,249 277,245 290,246" fill="#2b2523"/><polygon class="hot" points="296,254 291,262 278,264 267,259 269,249 277,245 290,246" fill="url(#hot)"/></g>
+<path d="M62 270H328L314 322a8 8 0 0 1-8 6H84a8 8 0 0 1-8-6z" fill="#3a3634"/><path d="M62 270H328L325 282H65z" fill="#524c49"/>
+<path d="M48 192H342" stroke="#b9b3ab" stroke-width="7" stroke-linecap="round"/>
+<path d="M76 192V272M314 192V272" stroke="#6b6562" stroke-width="7"/>
+<path d="M92 176q34 16 70 0" stroke="#8f3220" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M103 176l7 6M121 180l6 6M139 179l6 5" stroke="#5d1c12" stroke-width="3" stroke-linecap="round"/>
+<path d="M190 187c-6-22 14-34 40-32 26 1 44 14 40 32z" fill="#7a2c1e"/><path d="M190 187c-6-22 14-34 40-32 26 1 44 14 40 32" fill="none" stroke="#e8c49a" stroke-width="5"/><path d="M268 174l34-15" stroke="#f0e4d0" stroke-width="10" stroke-linecap="round"/><path d="M212 168l10 12M230 166l10 14M248 168l8 12" stroke="#4a160e" stroke-width="4" stroke-linecap="round"/>
+<path d="M342 192h22" stroke="#8a5a34" stroke-width="12" stroke-linecap="round"/></svg>
+  <div>
+    <h1 id="title">Hay un regalo aquí</h1>
+    <p id="say" aria-live="polite">Escanea el QR de tu tarjeta para abrirlo.</p>
+  </div>
+  <button class="btn" id="light" type="button" hidden>Prender el fuego</button>
+</main>
+<main id="gift" hidden></main>
+<div id="smoke" aria-hidden="true"></div>
+
 <script type="module">
 import { openGift } from "../regalo.js";
+
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const OPENED = "regalo-estrella-abierto";
+const STEPS = [
+  { say: "Tu regalo está listo, pero la parrilla está apagada.", button: "Prender el fuego" },
+  { say: "Prendió una esquina. Hay que soplar un poco.", button: "Soplar las brasas" },
+  { say: "Ya casi. Una soplada más.", button: "Soplar otra vez" },
+  { say: "¡Prendió!" },
+];
+let step = 0;
+
+function paint() {
+  $("grill").setAttribute("class", `f${step}`);
+  $("say").textContent = STEPS[step].say;
+  $("light").hidden = false;
+  $("light").style.visibility = STEPS[step].button ? "" : "hidden";
+  if (STEPS[step].button) $("light").textContent = STEPS[step].button;
+}
+
+function showGift() {
+  $("fire").hidden = true;
+  $("gift").hidden = false;
+  scrollTo(0, 0);
+}
+
+async function reveal() {
+  await wait(1700);
+  $("smoke").className = "in";
+  await wait(1000);
+  showGift();
+  $("gift").querySelector("h1").focus({ preventScroll: true });
+  $("smoke").className = "out";
+  try { localStorage.setItem(OPENED, "1"); } catch {}
+}
+
+$("light").addEventListener("click", () => {
+  step += 1;
+  paint();
+  if (step === STEPS.length - 1) reveal();
+});
+
 const gift = await openGift();
 if (gift) {
-  document.getElementById("title").textContent = gift.title;
-  document.getElementById("text").textContent = gift.text;
+  $("title").textContent = gift.title;
+  $("gift").innerHTML = gift.html;
+  $("gift").querySelector("[data-again]").addEventListener("click", () => {
+    step = 0;
+    paint();
+    $("smoke").className = "";
+    $("gift").hidden = true;
+    $("fire").hidden = false;
+    scrollTo(0, 0);
+  });
+  paint();
+  let opened = null;
+  try { opened = localStorage.getItem(OPENED); } catch {}
+  if (opened) showGift();
+} else if (location.hash) {
+  $("say").textContent = "No se pudo cargar el regalo. Revisa la conexión a internet y vuelve a escanear el QR.";
 }
 </script>
 </body>
